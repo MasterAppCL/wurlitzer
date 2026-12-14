@@ -15,6 +15,14 @@ npm start
 
 Variables de entorno opcionales: `PORT`, `BAR_SLUG`, `BAR_NAME`, `BAR_PIN`.
 
+## Publicar en Render
+
+1. En Render: **New > Blueprint** y elige este repositorio. Render lee `render.yaml`.
+2. Cuando lo pida, escribe el `BAR_PIN` (el PIN del panel del bar).
+3. Al terminar, el link queda como `https://<tu-servicio>.onrender.com/b/demo`.
+
+En el plan gratis el servicio se duerme si nadie lo usa por un rato y la cola se borra al reiniciar.
+
 ## Qué hace
 
 **Página del cliente** (`/b/<bar>`)

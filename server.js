@@ -21,6 +21,7 @@ function createApp({ bars: barConfigs } = {}) {
   const io = new Server(server);
   const pub = path.join(__dirname, 'public');
 
+  app.set('trust proxy', 1); // detrás del proxy de Render: links y QR con https
   app.use(express.json({ limit: '10kb' }));
   app.use(express.static(pub, { index: false }));
 

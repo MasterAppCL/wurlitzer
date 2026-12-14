@@ -1,0 +1,19 @@
+# Blueprint de Render: crea el servicio web de Wurlitzer
+services:
+  - type: web
+    name: wurlitzer
+    runtime: node
+    plan: free
+    region: virginia
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/bars
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: BAR_SLUG
+        value: demo
+      - key: BAR_NAME
+        value: Bar Demo
+      - key: BAR_PIN
+        sync: false # Render la pide al crear el servicio; es el PIN del panel del bar
