@@ -55,7 +55,7 @@ test('Spotify: flujo completo con la API simulada', async (t) => {
     if (u.pathname === '/api/token') return json({ access_token: 'AT', refresh_token: 'RT', expires_in: 3600 });
     if (u.pathname === '/v1/me') return json({ id: 'bar', display_name: 'Bar Demo', product: 'premium' });
     if (u.pathname === '/v1/search') return json({ tracks: { items: [item] } });
-    if (u.pathname === '/v1/me/player/queue') { playing = item; return json(null, 204); }
+    if (u.pathname === '/v1/me/player/queue') { playing = item; return new Response('xwoT5VZb09abc', { status: 200 }); }
     if (u.pathname === '/v1/me/player/currently-playing') return playing ? json({ item: playing, progress_ms: 1000, is_playing: true, currently_playing_type: 'track' }) : json(null, 204);
     return json({ error: { message: 'no' } }, 404);
   };
