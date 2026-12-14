@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wurlitzer · Pide tu música en el bar</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <header class="top"><div><div class="brand">Wurlitzer</div><h1>Pide tu música en el bar</h1></div></header>
+    <p class="muted">Escanea el QR de tu mesa o abre el link del bar para pedir canciones. Prototipo con catálogo de prueba.</p>
+    <h2>Bares</h2>
+    <ul class="list" id="bars"></ul>
+  </main>
+  <script src="/common.js"></script>
+  <script>
+    api('/api/bars').then((bars) => {
+      document.getElementById('bars').innerHTML = bars.map((b) => `<li class="row">
+        <div class="info"><div class="t">${esc(b.name)}</div></div>
+        <div class="actions"><a href="/b/${encodeURIComponent(b.slug)}"><button class="primary">Pedir música</button></a>
+        <a href="/b/${encodeURIComponent(b.slug)}/panel"><button>Panel del bar</button></a></div></li>`).join('');
+    });
+  </script>
+</body>
+</html>

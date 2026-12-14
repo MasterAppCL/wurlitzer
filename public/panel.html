@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel del bar · Wurlitzer</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="wide">
+    <header class="top">
+      <div>
+        <div class="brand">Wurlitzer · Panel del bar</div>
+        <h1 id="bar-name">Cargando…</h1>
+      </div>
+      <button id="logout" class="small hidden">Salir</button>
+    </header>
+
+    <div id="app" class="hidden">
+      <div class="grid cols">
+        <section>
+          <div class="card now" id="now"></div>
+          <div style="display:flex; gap:8px; margin-top:10px">
+            <button class="primary" id="next" style="flex:1">▶ Siguiente canción</button>
+          </div>
+
+          <h2>Pendientes de aprobación <span id="pending-count"></span></h2>
+          <ul class="list" id="pending"></ul>
+
+          <h2>Cola <span id="queue-count"></span></h2>
+          <ul class="list" id="queue"></ul>
+        </section>
+
+        <section>
+          <h2>Ajustes</h2>
+          <div class="card settings">
+            <label><input type="checkbox" id="require-approval"> Aprobar pedidos antes de la cola</label>
+            <label>Máx. pedidos activos por persona <input type="number" id="max-pending" min="1" max="10"></label>
+          </div>
+
+          <h2>Link para clientes</h2>
+          <div class="card" style="display:flex; gap:16px; align-items:center; flex-wrap:wrap">
+            <div class="qr"><img id="qr" alt="Código QR del link del bar"></div>
+            <div style="flex:1; min-width:180px">
+              <p class="muted small" style="margin-top:0">Imprime este QR para las mesas o comparte el link:</p>
+              <a id="client-link" target="_blank" rel="noopener"></a>
+              <div style="margin-top:10px"><button id="copy" class="small">Copiar link</button></div>
+            </div>
+          </div>
+
+          <h2>Historial</h2>
+          <ul class="list" id="history"></ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal hidden" id="pin-modal">
+    <form class="card" id="pin-form">
+      <h3>Entrar al panel</h3>
+      <p class="muted small" style="margin:0">Ingresa el PIN del bar.</p>
+      <input id="pin" type="password" inputmode="numeric" placeholder="PIN" required autocomplete="current-password">
+      <button class="primary" type="submit">Entrar</button>
+    </form>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/common.js"></script>
+  <script src="/panel.js"></script>
+</body>
+</html>

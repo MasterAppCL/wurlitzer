@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wurlitzer · Pide tu música</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <header class="top">
+      <div>
+        <div class="brand">Wurlitzer</div>
+        <h1 id="bar-name">Cargando…</h1>
+      </div>
+      <button id="who" class="small" title="Cambiar nombre"></button>
+    </header>
+
+    <section class="card now" id="now" aria-live="polite"></section>
+
+    <div class="tabs" role="tablist">
+      <button id="tab-search" class="active" role="tab">Pedir canción</button>
+      <button id="tab-queue" role="tab">Cola <span id="queue-count"></span></button>
+    </div>
+
+    <section id="view-search">
+      <h2>Buscar</h2>
+      <input id="q" type="search" placeholder="Canción, artista o álbum" autocomplete="off">
+      <h2 id="results-title">Sugerencias</h2>
+      <ul class="list" id="results"></ul>
+    </section>
+
+    <section id="view-queue" class="hidden">
+      <div id="mine-block" class="hidden">
+        <h2>Tus pedidos</h2>
+        <ul class="list" id="mine"></ul>
+      </div>
+      <h2>Próximas canciones</h2>
+      <ul class="list" id="queue"></ul>
+      <div id="pending-block" class="hidden">
+        <h2>Esperando aprobación del bar</h2>
+        <ul class="list" id="pending"></ul>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal hidden" id="name-modal">
+    <form class="card" id="name-form">
+      <h3>¿Quién pide?</h3>
+      <p class="muted small" style="margin:0">Tu nombre aparecerá junto a tus canciones.</p>
+      <input id="name" placeholder="Tu nombre" maxlength="30" required>
+      <input id="table" placeholder="Mesa (opcional)" maxlength="10">
+      <button class="primary" type="submit">Listo</button>
+    </form>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/common.js"></script>
+  <script src="/client.js"></script>
+</body>
+</html>
