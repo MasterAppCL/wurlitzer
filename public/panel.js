@@ -78,7 +78,7 @@ function renderSpotify() {
   } else {
     html = `<div style="display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap">
         <div><div class="t">✅ Conectado${s.account ? ` como <b>${esc(s.account.name)}</b>` : ''}</div>
-        ${s.account && s.account.product !== 'premium' ? '<div class="small" style="color:var(--bad)">Esta cuenta no es Premium: Spotify no permitirá agregar canciones a la cola.</div>' : ''}
+        ${s.account?.product === 'free' ? '<div class="small" style="color:var(--bad)">Esta cuenta no es Premium: Spotify no permitirá agregar canciones a la cola.</div>' : ''}
         <div class="muted small">Deja Spotify abierto y sonando en el equipo del bar.</div></div>
         <button class="small" data-sp="disconnect">Desconectar</button>
       </div>
