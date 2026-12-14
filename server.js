@@ -100,7 +100,9 @@ function createApp({ bars: barConfigs, fetchImpl, poll = true } = {}) {
       if (bar.trackCache.size > 2000) bar.trackCache.clear();
       res.json(tracks);
     } catch (err) {
+      console.error('Spotify search', err.status, err.reason, err.message);
       bar.spotify.lastError = err.message;
+      broadcast(bar);
       res.status(502).json({ error: 'No pudimos buscar en Spotify. Intenta de nuevo en un momento.' });
     }
   });
@@ -202,7 +204,10 @@ function createApp({ bars: barConfigs, fetchImpl, poll = true } = {}) {
         changed = true;
       }
     } catch (err) {
-      if (bar.spotify.lastError !== err.message) changed = true;
+      if (bar.spotify.lastError !== err.message) {
+        changed = true;
+        console.error('Spotify sync', err.status, err.reason, err.message);
+      }
       bar.spotify.lastError = err.message;
     } finally {
       pumping.delete(bar.slug);
