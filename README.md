@@ -23,6 +23,24 @@ Variables de entorno opcionales: `PORT`, `BAR_SLUG`, `BAR_NAME`, `BAR_PIN`.
 
 En el plan gratis el servicio se duerme si nadie lo usa por un rato y la cola se borra al reiniciar.
 
+## Conectar Spotify
+
+1. En https://developer.spotify.com/dashboard crea una app (marca **Web API**).
+   - **Redirect URI:** `https://<tu-servicio>.onrender.com/auth/spotify/callback`
+   - La cuenta dueña de la app debe ser **Premium** (regla de Spotify desde 2026).
+   - Si la cuenta del bar es otra, agrégala en **User Management** (modo desarrollo permite hasta 5 usuarios).
+2. En Render, en **Environment**, agrega `SPOTIFY_CLIENT_ID` y `SPOTIFY_CLIENT_SECRET`.
+3. En el panel del bar, toca **Conectar Spotify** e inicia sesión con la cuenta Premium del bar.
+4. Deja Spotify abierto y sonando en el equipo del bar.
+
+Con Spotify conectado:
+- Los clientes buscan en Spotify (hasta 10 resultados por búsqueda).
+- Los pedidos aprobados se mandan **de a uno** a la cola de Spotify, así el resto se puede reordenar o rechazar en el panel.
+- "Sonando ahora" se sincroniza cada 5 segundos con el reproductor. Si suena la lista del bar, aparece como "Música del bar".
+- El botón del panel salta la canción en Spotify.
+
+Si `PUBLIC_URL` está definida, se usa para armar el Redirect URI; si no, se toma del dominio de la petición.
+
 ## Qué hace
 
 **Página del cliente** (`/b/<bar>`)
@@ -41,18 +59,20 @@ Reglas: no se repite una canción que ya está sonando o en la cola, y cada pers
 
 1. ✅ Página del cliente
 2. ✅ Panel del bar
-3. Probarlo en un bar (desplegar con link público y QR)
-4. Conectar Spotify (búsqueda real y envío a la cola del bar)
+3. ✅ Publicado en Render
+4. ✅ Conectar Spotify (búsqueda real y envío a la cola del bar)
 
 ## Estructura
 
 - `server.js`: servidor Express + Socket.IO, rutas y API.
 - `lib/bar.js`: lógica de la cola (pedidos, aprobación, límites).
-- `lib/catalog.js`: catálogo de prueba (se reemplaza por Spotify en el paso 4).
+- `lib/catalog.js`: catálogo de prueba (se usa cuando Spotify no está conectado).
+- `lib/spotify.js`: conexión con la API de Spotify del bar.
 - `public/`: páginas del cliente y del panel (HTML, CSS y JS sin build).
 - `test/`: pruebas (`npm test`).
 
 ## Limitaciones del prototipo
 
 - Los datos viven en memoria: se pierden al reiniciar el servidor.
-- No reproduce música: el panel marca qué suena y la barra de progreso es simulada.
+- Sin Spotify no reproduce música: el panel marca qué suena y la barra de progreso es simulada.
+- La conexión con Spotify vive en memoria: si el servidor se reinicia (en el plan gratis de Render, tras un rato sin uso), hay que volver a conectar Spotify desde el panel.

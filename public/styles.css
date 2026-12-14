@@ -90,3 +90,5 @@ button.icon { padding: 6px 10px; }
 .settings input[type=number] { width: 70px; padding: 6px 8px; }
 .qr { background: #fff; border-radius: 12px; padding: 10px; width: 180px; }
 .qr img { width: 100%; display: block; }
+.thumb { width: 40px; height: 40px; border-radius: 6px; object-fit: cover; flex-shrink: 0; background: var(--card-2); }
+.t b { color: var(--accent); }

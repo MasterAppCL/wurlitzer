@@ -5,6 +5,10 @@ function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
+function thumb(song) {
+  return song?.image ? `<img class="thumb" src="${esc(song.image)}" alt="" loading="lazy">` : '';
+}
+
 function fmtDuration(sec) {
   const m = Math.floor(sec / 60);
   const s = String(sec % 60).padStart(2, '0');
@@ -41,7 +45,7 @@ function nowPlayingHtml(np) {
   if (!np) return '<div class="label">Sonando ahora</div><div class="title muted">Nada por ahora</div><div class="muted small">Pide la primera canción de la noche.</div>';
   return `<div class="label">Sonando ahora</div>
     <div class="title">${esc(np.song.title)}</div>
-    <div class="muted">${esc(np.song.artist)} · pedida por ${esc(np.name)}${np.table ? ` (mesa ${esc(np.table)})` : ''}</div>
+    <div class="muted">${esc(np.song.artist)}${np.external ? '' : ` · pedida por ${esc(np.name)}${np.table ? ` (mesa ${esc(np.table)})` : ''}`}</div>
     <div class="progress"><div id="np-bar"></div></div>`;
 }
 

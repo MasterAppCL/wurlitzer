@@ -17,3 +17,7 @@ services:
         value: Bar Demo
       - key: BAR_PIN
         sync: false # Render la pide al crear el servicio; es el PIN del panel del bar
+      - key: SPOTIFY_CLIENT_ID
+        sync: false # de la app creada en developer.spotify.com
+      - key: SPOTIFY_CLIENT_SECRET
+        sync: false

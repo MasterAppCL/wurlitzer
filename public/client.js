@@ -71,7 +71,7 @@ $('q').addEventListener('input', () => {
 
 async function runSearch() {
   const q = $('q').value.trim();
-  $('results-title').textContent = q ? 'Resultados' : 'Sugerencias';
+  $('results-title').textContent = q ? 'Resultados' : state?.source === 'spotify' ? 'Busca en Spotify' : 'Sugerencias';
   try {
     lastResults = await api(`/api/bars/${slug}/search?q=${encodeURIComponent(q)}`);
     renderResults();
@@ -91,15 +91,18 @@ function songStatus(songId) {
 function renderResults() {
   const ul = $('results');
   if (!lastResults.length) {
-    ul.innerHTML = '<li class="empty">No encontramos esa canción en el catálogo.</li>';
+    ul.innerHTML = $('q').value.trim()
+      ? '<li class="empty">No encontramos esa canción.</li>'
+      : '<li class="empty">Escribe el nombre de una canción o artista.</li>';
     return;
   }
   ul.innerHTML = lastResults
     .map((s) => {
       const st = songStatus(s.id);
       return `<li class="row">
+        ${thumb(s)}
         <div class="info">
-          <div class="t">${esc(s.title)}</div>
+          <div class="t">${esc(s.title)}${s.explicit ? ' <span class="badge">E</span>' : ''}</div>
           <div class="a">${esc(s.artist)} · ${fmtDuration(s.duration)}</div>
         </div>
         ${st ? `<span class="badge">${st}</span>` : `<button class="primary" data-song="${esc(s.id)}">Pedir</button>`}
@@ -136,6 +139,7 @@ function requestRow(r, i) {
   const mine = store.mine.includes(r.id);
   return `<li class="row ${mine ? 'mine' : ''}">
     ${i != null ? `<div class="pos">${i + 1}</div>` : ''}
+    ${thumb(r.song)}
     <div class="info">
       <div class="t">${esc(r.song.title)}</div>
       <div class="a">${esc(r.song.artist)} · ${esc(r.name)}${r.table ? ` (mesa ${esc(r.table)})` : ''}</div>
@@ -196,14 +200,17 @@ const socket = io();
 socket.on('connect', () => {
   socket.emit('join', { slug }, (res) => {
     if (res?.error) return toast(res.error, 'error');
+    const sourceChanged = state?.source !== res.state.source;
     state = res.state;
     renderQueue();
+    if (sourceChanged) runSearch();
   });
 });
 socket.on('state', (s) => {
   const before = state;
   state = s;
   renderQueue();
+  if (before && before.source !== s.source) runSearch(); // el bar conectó o desconectó Spotify
   // Aviso cuando empieza a sonar una canción mía
   if (s.nowPlaying && s.nowPlaying.id !== before?.nowPlaying?.id && store.mine.includes(s.nowPlaying.id)) {
     toast(`🎶 ¡Está sonando tu canción: ${s.nowPlaying.song.title}!`, 'success');
